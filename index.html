@@ -378,12 +378,25 @@
       .coming-copy .tagline { font-size: 14px; }
       .coming-copy .season { font-size: 12px; }
     }
-    @media (width > 1440px) {
-      .coming-copy { width: 42%; padding: 30px 20px 30px 6vw; gap: 18px; }
-      .coming-copy h1 { font-size: clamp(56px, 3.8vw, 80px); }
-      .coming-copy .tagline { font-size: 16px; }
-      .coming-copy .season { font-size: 14px; }
-    }
+   @media (width > 1440px) {
+  .coming-copy {
+    width: 42%;
+    padding: 30px 20px 30px 6vw;
+    gap: 18px;
+  }
+
+  .coming-copy h1 {
+    font-size: clamp(56px, 3.8vw, 80px);
+  }
+
+  .coming-copy .tagline {
+    font-size: clamp(18px, 1.25vw, 32px);
+  }
+
+  .coming-copy .season {
+    font-size: clamp(16px, 1vw, 26px);
+  }
+}
     @media (width <= 320px) {
       .coming-copy h1 { font-size: clamp(22px, 8.5vw, 30px); }
     }
