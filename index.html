@@ -4,19 +4,19 @@
 
 <head>
 
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
 
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
-  />
+  >
 
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#000000">
 
   <meta
     name="description"
     content="GLF Reserve by Ginger Lily Farms — Coming Soon."
-  />
+  >
 
   <title>GLF Reserve — Coming Soon</title>
 
@@ -188,7 +188,6 @@
 
     /* ==================================
        COMING SOON HEADING
-       DESKTOP FONT SIZE REDUCED
     ================================== */
 
     .coming-copy h1 {
@@ -340,12 +339,18 @@
 
 
     /* ==================================
-       EMAIL INPUT
+       EMAIL INPUT - SHORTER UNDERLINE
     ================================== */
 
     .reserve-email {
-      width: 100%;
-      padding: 12px 4px;
+      display: block;
+
+      width: 320px;
+      max-width: 100%;
+
+      justify-self: start;
+
+      padding: 12px 0;
 
       border: 0;
       border-bottom: 1px solid rgba(255,255,255,.45);
@@ -366,6 +371,8 @@
 
       -webkit-user-select: text;
       user-select: text;
+
+      transition: border-color .3s ease;
     }
 
     .reserve-email::placeholder {
@@ -374,11 +381,12 @@
     }
 
     .reserve-email:focus {
-      border-bottom-color: rgba(255,255,255,.8);
+      border-bottom-color: rgba(255,255,255,.9);
     }
 
     .reserve-form {
       width: 100%;
+      min-width: 0;
       display: grid;
       gap: 12px;
     }
@@ -518,6 +526,29 @@
         font-size: 12px;
       }
 
+      .reserve-email {
+        width: 290px;
+        max-width: 100%;
+      }
+
+    }
+
+
+    /* ==================================
+       DYNAMIC VIEWPORT SUPPORT
+    ================================== */
+
+    @supports (height: 100svh) {
+
+      body,
+      .page,
+      .story,
+      .story-stage,
+      .story-center,
+      .coming-copy {
+        min-height: 100svh;
+      }
+
     }
 
 
@@ -539,23 +570,72 @@
         min-height: 100svh;
       }
 
+      .story-stage {
+        background: #30201e;
+        display: grid;
+      }
+
+
+      /* FULL SCREEN BACKGROUND LAYER */
+
       .background-picture {
         position: absolute;
         inset: 0;
-
         width: 100%;
         height: 100%;
+        overflow: hidden;
       }
 
+      /* SOFT BACKGROUND EXTENSION */
+
+      .background-picture::before {
+        content: "";
+        position: absolute;
+        inset: -20px;
+
+        background-image:
+          url("images/Banner%20for%20coming%20soon%20(3).webp");
+
+        background-size: cover;
+        background-position: left center;
+        background-repeat: no-repeat;
+
+        filter: blur(16px) brightness(.65);
+        transform: scale(1.04);
+      }
+
+
+      /* MOBILE PRODUCT IMAGE
+         NO PRODUCT CROPPING */
+
       .final-background-image {
+        position: absolute;
+
+        inset: auto;
+        left: 0;
+        bottom: 0;
+
         width: 100%;
-        height: 100%;
+        height: auto;
 
-        object-fit: cover;
+        object-fit: contain;
+        object-position: center bottom;
 
-        /* Current landscape image positioning */
+        z-index: 1;
 
-        object-position: 80% center;
+        -webkit-mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          #000 20%,
+          #000 100%
+        );
+
+        mask-image: linear-gradient(
+          to bottom,
+          transparent 0%,
+          #000 20%,
+          #000 100%
+        );
       }
 
 
@@ -565,8 +645,8 @@
 
         background: linear-gradient(
           180deg,
-          rgba(0,0,0,.45) 0%,
-          rgba(0,0,0,.15) 40%,
+          rgba(24,15,14,.22) 0%,
+          rgba(24,15,14,.12) 40%,
           transparent 75%
         );
 
@@ -576,24 +656,32 @@
       /* MOBILE CONTENT POSITION */
 
       .story-center {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
         width: 100%;
+        min-height: 100vh;
+        min-height: 100svh;
+
+        padding: 24px 20px calc(56.25vw + 24px);
       }
 
       .coming-copy {
         width: 100%;
+        max-width: 420px;
 
-        min-height: 100vh;
-        min-height: 100svh;
+        min-height: 0;
 
         margin: 0 auto;
+        padding: 0;
 
-        padding: 12vh 20px 30px;
-        padding-top: 12svh;
+        display: grid;
 
         gap: 12px;
 
-        align-content: start;
+        align-content: center;
         justify-items: center;
 
         text-align: center;
@@ -603,6 +691,8 @@
       /* MOBILE COMING SOON HEADING */
 
       .coming-copy h1 {
+
+        width: 100%;
 
         font-size: clamp(24px, 7.5vw, 46px);
 
@@ -655,20 +745,39 @@
       /* MOBILE EMAIL FORM */
 
       .reserve-signup {
-        width: min(360px, 100%);
+        width: min(320px, 100%);
       }
 
       .reserve-signup.is-open {
-        max-height: 360px;
+        max-height: 420px;
+        margin-top: 8px;
       }
 
       .reserve-signup p {
         font-size: 17px;
         text-align: center;
+        line-height: 1.4;
       }
 
+      .reserve-form {
+        width: 100%;
+        justify-items: center;
+        gap: 10px;
+      }
+
+
+      /* SHORTER MOBILE EMAIL UNDERLINE */
+
       .reserve-email {
+        width: 260px;
+        max-width: 100%;
+
         min-height: 48px;
+
+        justify-self: center;
+
+        padding: 12px 0;
+
         font-size: 16px;
         text-align: center;
       }
@@ -680,6 +789,7 @@
       }
 
       .reserve-status {
+        width: 100%;
         text-align: center !important;
       }
 
@@ -703,7 +813,7 @@
 
     @media (max-width: 360px) {
 
-      .coming-copy {
+      .story-center {
         padding-left: 14px;
         padding-right: 14px;
       }
@@ -720,22 +830,8 @@
         font-size: 11px;
       }
 
-    }
-
-
-    /* ==================================
-       DYNAMIC VIEWPORT SUPPORT
-    ================================== */
-
-    @supports (height: 100svh) {
-
-      body,
-      .page,
-      .story,
-      .story-stage,
-      .story-center,
-      .coming-copy {
-        min-height: 100svh;
+      .reserve-email {
+        width: 230px;
       }
 
     }
@@ -789,22 +885,10 @@
 
         <picture class="background-picture">
 
-
-          <!-- MOBILE BACKGROUND IMAGE -->
-
-          <!--
-            Currently using the desktop image.
-            Replace this srcset when the mobile
-            portrait image is ready.
-          -->
-
           <source
             media="(max-width: 767px)"
             srcset="images/Banner%20for%20coming%20soon%20(3).webp"
           >
-
-
-          <!-- DESKTOP BACKGROUND IMAGE -->
 
           <img
             class="final-background-image"
