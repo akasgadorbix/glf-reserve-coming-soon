@@ -386,10 +386,14 @@
 }
 
     /* Desktop background adjustment */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (min-aspect-ratio: 16/9) {
+  .story-stage {
+    min-height: 100svh;
+  }
+
   .final-background-image {
     object-fit: cover;
-    object-position: 40% 45%;
+    object-position: 40% bottom;
   }
 }
   </style>
@@ -411,13 +415,16 @@
           <!-- Portrait banner for tall screens (width / height <= 0.85) -->
           <source
             media="(max-aspect-ratio: 17/20)"
-            srcset="./images/MobileBannercomingsoon.webp"
+            srcset="images/MobileBannercomingsoon.webp"
           />
           <!-- Desktop and landscape tablet image -->
           <img
             class="final-background-image"
             id="finalBackgroundImage"
-            src="./images/Bannercomingsooon.webp"
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+            src="images/Bannercomingsooon.webp"
             alt=""
           />
         </picture>
