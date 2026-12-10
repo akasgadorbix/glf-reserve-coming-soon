@@ -412,7 +412,83 @@
     padding-top: 90px;
   }
 }
+/* ===== UPDATED CANDARA TYPOGRAPHY ===== */
 
+body,
+.coming-copy h1,
+.coming-copy .tagline,
+.coming-copy .season {
+  font-family: "Candara", "Calibri", Arial, sans-serif;
+  font-weight: 400;
+}
+
+/* Default typography */
+.coming-copy h1 {
+  font-size: clamp(30px, 4.2vw, 96px);
+  line-height: 1.1;
+  letter-spacing: .06em;
+}
+
+.coming-copy .tagline {
+  font-size: clamp(16px, 1.5vw, 40px);
+  line-height: 1.3;
+  letter-spacing: .16em;
+}
+
+.coming-copy .season {
+  font-size: clamp(14px, 1.2vw, 32px);
+  line-height: 1.3;
+  letter-spacing: .28em;
+}
+
+/* Small desktop: 961px - 1199px */
+@media (960px < width < 1200px) {
+  .coming-copy h1 {
+    font-size: clamp(28px, 3.2vw, 40px);
+  }
+
+  .coming-copy .tagline {
+    font-size: 15px;
+  }
+
+  .coming-copy .season {
+    font-size: 14px;
+  }
+}
+
+/* Tablet: 635px - 960px */
+@media (min-width: 635px) and (max-width: 960px) {
+  .coming-copy {
+    padding-top: 90px;
+  }
+
+  .coming-copy h1 {
+    font-size: clamp(40px, 5.5vw, 54px);
+  }
+
+  .coming-copy .tagline {
+    font-size: 18px;
+  }
+
+  .coming-copy .season {
+    font-size: 16px;
+  }
+}
+
+/* Mobile: Below 635px */
+@media (width < 635px) {
+  .coming-copy h1 {
+    font-size: clamp(26px, 9vw, 48px);
+  }
+
+  .coming-copy .tagline {
+    font-size: 15px;
+  }
+
+  .coming-copy .season {
+    font-size: 13px;
+  }
+}
   </style>
 </head>
 
