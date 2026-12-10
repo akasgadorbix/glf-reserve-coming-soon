@@ -10,6 +10,10 @@
 
   <link rel="icon" href="images/glf_Logo.webp" sizes="any">
 
+  <!-- Load only the banner needed for the current viewport, before fonts. -->
+  <link rel="preload" as="image" type="image/webp" href="images/MobileBannercomingsoon.webp" media="(width <= 765px) and (aspect-ratio < 1/1), (width > 765px) and (width < 1200px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="images/GLF-desktop-banner%20(5).webp" media="(width <= 765px) and (min-aspect-ratio: 1/1), (width > 765px) and (width < 1200px) and (orientation: landscape), (min-width: 1200px)" fetchpriority="high">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -421,7 +425,7 @@
   <img
     class="final-background-image"
     id="finalBackgroundImage"
-    src="images/GLF-desktop-banner (5).webp"
+    src="images/GLF-desktop-banner%20(5).webp"
     fetchpriority="high"
     loading="eager"
     decoding="async"
