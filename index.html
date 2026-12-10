@@ -96,11 +96,11 @@
       min-height: 100vh;
       margin: 0 auto;
       display: grid;
-      align-content: center;
+      align-content: start;
       justify-items: center;
       gap: 12px;
       text-align: center;
-      padding: 40px 0;
+      padding: 80px 0 40px;
       opacity: 1;
       pointer-events: auto;
       z-index: 4;
@@ -296,121 +296,102 @@
       pointer-events: none !important;
     }
 
-    @media (min-width: 901px) {
-      .reserve-signup.is-open {
-        max-height: 340px;
-      }
-
-      .coming-copy {
-        width: min(1000px, calc(100% - 80px));
-      }
-
-      .coming-copy h1,
-      .coming-copy .tagline,
-      .coming-copy .season {
-        width: 100%;
-        text-align: center;
-      }
-
-      .coming-copy h1 {
-        white-space: nowrap;
-      }
-
-      .coming-copy .tagline {
-        font-size: clamp(13px, 1.35vw, 25px);
-      }
-
-      .coming-copy .season {
-        font-size: 19px;
-      }
-
-      .reserve-trigger {
-        font-size: 19px;
-      }
-
-      .reserve-signup {
-        width: min(760px, 90vw);
-      }
-
-      .reserve-signup p {
-        font-size: clamp(15px, 1.45vw, 26px);
-        white-space: nowrap;
-      }
-
-      .reserve-email {
-        font-size: 19px;
-      }
-
-      .reserve-submit {
-        font-size: 15px;
-      }
-
-      .reserve-status {
-        font-size: 12px !important;
-      }
+    /* ===== RESPONSIVE SETTINGS: EDIT HERE ===== */
+    .story-stage > picture {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
     }
 
-    @media (max-width: 640px) {
-      .section-frame {
-        inset: 8px;
-      }
-
-      .coming-copy {
-        width: calc(100% - 30px);
-        gap: 10px;
-      }
-
-      .coming-copy h1 {
-        font-size: clamp(44px, 14vw, 72px);
-        letter-spacing: .08em;
-      }
-
-      .coming-copy .tagline {
-        font-size: 11px;
-        letter-spacing: .18em;
-      }
-
-      .reserve-trigger {
-        margin-top: 14px;
-        min-height: 44px;
-      }
-
-      .reserve-email {
-        min-height: 48px;
-        font-size: 16px;
-      }
-
-      .reserve-submit {
-        min-height: 44px;
-      }
-
-      .reserve-signup,
-      .reserve-form,
-      .reserve-email,
-      .reserve-submit {
-        pointer-events: auto;
-      }
+    .final-background-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
     }
 
-    @supports (height: 100svh) {
-      body,
-      .page,
-      .story,
-      .story-stage,
-      .story-center,
+    .story-stage, .story-center, .coming-copy {
+      min-height: 100vh;
+      min-height: 100svh;
+    }
+
+    .coming-copy {
+      width: min(1000px, calc(100% - 32px));
+      align-content: start;
+      padding: 60px 0 40px;
+      gap: 10px;
+    }
+    .coming-copy h1 {
+      max-width: 100%;
+      font-size: clamp(36px, 5vw, 70px);
+      line-height: 1;
+      letter-spacing: .08em;
+    }
+    .coming-copy .tagline { font-size: 14px; }
+    .coming-copy .season { font-size: 12px; }
+    .reserve-trigger { font-size: 12px; margin-top: 14px; }
+    .reserve-signup { width: min(100%, 560px); min-width: 0; }
+    .reserve-signup:not(.is-open) { visibility: hidden; }
+    .reserve-signup.is-open { max-height: 500px; }
+    .reserve-signup p { font-size: 16px; white-space: normal; }
+    .reserve-email { font-size: 16px; min-width: 0; }
+    .reserve-submit { font-size: 12px; }
+
+    /* ===== PHONE / PORTRAIT TABLET ===== */
+    @media (max-width: 767px), (max-width: 1199px) and (orientation: portrait) {
+      .section-frame { inset: 8px; }
       .coming-copy {
-        min-height: 100svh;
+        align-content: start; /* start = top, center = middle, end = bottom */
+        padding: 40px 0 30px;
+        gap: 8px;
       }
+      .coming-copy h1 { font-size: clamp(28px, 8vw, 44px); }
+      .coming-copy .tagline { font-size: 10px; letter-spacing: .18em; }
+      .coming-copy .season { font-size: 9px; }
+      .reserve-trigger { font-size: 10px; min-height: 44px; }
+      .reserve-signup p { font-size: 14px; }
+      .reserve-email { min-height: 48px; font-size: 16px; }
+      .reserve-submit { min-height: 44px; }
+    }
+
+    /* Short screens / landscape phones */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .coming-copy { padding-top: 20px; padding-bottom: 20px; gap: 6px; }
+      .coming-copy h1 { font-size: clamp(28px, 5vw, 44px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
+      *, *::before, *::after {
         transition: none !important;
         animation: none !important;
       }
     }
+    /* ===== BACKGROUND IMAGE ONLY: RESPONSIVE CONTROLS ===== */
+    /* Product group in this 1920 x 1080 desktop banner is left of center.
+       Crop scenery first and keep the base of the products visible. */
+    .final-background-image {
+      object-fit: cover;
+      object-position: 40% bottom;
+    }
+
+    /* Keep the existing portrait banner for narrow, tall screens. */
+    @media (max-aspect-ratio: 17/20) {
+      .final-background-image { object-position: center center; }
+    }
+    @media (min-aspect-ratio: 7/10) and (max-aspect-ratio: 17/20) {
+  .final-background-image {
+    object-position: center 60%;
+  }
+}
+
+    /* Desktop background adjustment */
+@media (min-width: 1024px) {
+  .final-background-image {
+    object-fit: cover;
+    object-position: 40% 45%;
+  }
+}
   </style>
 </head>
 
@@ -426,13 +407,20 @@
       <div class="story-stage" id="storyStage">
 
         <!-- FINAL SCREEN BACKGROUND -->
-        <img
-          class="final-background-image"
-          id="finalBackgroundImage"
-          src="images/imge1glf.webp"
-          alt=""
-          aria-hidden="true"
-        >
+        <picture aria-hidden="true">
+          <!-- Portrait banner for tall screens (width / height <= 0.85) -->
+          <source
+            media="(max-aspect-ratio: 17/20)"
+            srcset="MobileBannercomingsoon.webp"
+          />
+          <!-- Desktop and landscape tablet image -->
+          <img
+            class="final-background-image"
+            id="finalBackgroundImage"
+            src="Bannercomingsooon.webp"
+            alt=""
+          />
+        </picture>
 
         <div class="story-center">
           <div class="coming-copy" id="comingCopy">
@@ -442,7 +430,7 @@
 
             <p class="season">Winter 2027</p>
 
-            <button
+            <!-- <button
               class="reserve-trigger"
               id="reserveTrigger"
               type="button"
@@ -450,7 +438,7 @@
               aria-controls="reserveSignup"
             >
               Join the Reserve
-            </button>
+            </button> -->
 
             <div
               class="reserve-signup"
@@ -521,12 +509,12 @@
     const reserveFinalStatus = document.getElementById('reserveFinalStatus');
     const reserveCompany = document.getElementById('reserveCompany');
 
-    reserveTrigger.addEventListener('click', () => {
+    reserveTrigger?.addEventListener('click', () => {
       const open = !reserveSignup.classList.contains('is-open');
 
       reserveSignup.classList.toggle('is-open', open);
       reserveSignup.setAttribute('aria-hidden', String(!open));
-      reserveTrigger.setAttribute('aria-expanded', String(open));
+      reserveTrigger?.setAttribute('aria-expanded', String(open));
 
       if (open) {
         setTimeout(() => {
@@ -555,7 +543,7 @@
       // hide the expanded form immediately and continue the API request.
       reserveSignup.classList.remove('is-open');
       reserveSignup.setAttribute('aria-hidden', 'true');
-      reserveTrigger.setAttribute('aria-expanded', 'false');
+      reserveTrigger?.setAttribute('aria-expanded', 'false');
 
       reserveFinalStatus.textContent =
         'Thank you. You are on the Reserve list.';
