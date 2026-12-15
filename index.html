@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#352321" />
   <meta name="description" content="GLF Reserve by Ginger Lily Farms — Coming Soon." />
 
   <title>GLF Reserve — Coming Soon</title>
@@ -11,153 +11,55 @@
   <link rel="icon" href="images/glf_Logo.webp" sizes="any">
 
   <!-- Load only the banner needed for the current viewport, before fonts. -->
-  <link rel="preload" as="image" type="image/webp" href="images/MobileBannercomingsoon.webp" media="(width <= 765px) and (aspect-ratio < 1/1), (width > 765px) and (width < 1200px) and (orientation: portrait)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="images/GLF-desktop-banner%20(5).webp" media="(width <= 765px) and (min-aspect-ratio: 1/1), (width > 765px) and (width < 1200px) and (orientation: landscape), (min-width: 1200px)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="images/MobileBannercomingsoon.webp" media="(max-aspect-ratio: 15/16)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="images/Banner%20for%20coming%20soon%20%283%29.webp" media="(aspect-ratio > 15/16)" fetchpriority="high">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      margin: 0;
-      width: 100%;
-      height: 100%;
-      background: #000;
-      color: #fff;
-    }
-
-    body {
-      font-family: "Manrope", Arial, sans-serif;
-      overflow-x: hidden;
-    }
-
-    img {
-      display: block;
-    }
-
-    .page {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100svh;
-      background: #000;
-    }
-
-    .section-frame {
-      position: fixed;
-      inset: 14px;
-      border: none;
-      pointer-events: none;
-      z-index: 30;
-    }
-
-    .story {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100svh;
-    }
-
-    .story-stage {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100svh;
-      overflow: hidden;
-      isolation: isolate;
-      display: grid;
-      background: #000;
-    }
-
-    /* ===== BACKGROUND IMAGE ===== */
-
-    .story-stage > picture {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .final-background-image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: right center;
-      pointer-events: none;
-    }
-
-    /* ===== CONTENT SETTINGS ===== */
-
-    .story-center {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: grid;
-      justify-items: start;
-    }
-
-    .coming-copy {
-      position: relative;
-      width: 40%;
-      min-height: 100vh;
-      min-height: 100svh;
-      margin: 0;
-      padding: 30px 15px 30px 4vw;
-      display: grid;
-      align-content: center;
-      justify-items: start;
-      gap: 12px;
-      text-align: left;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    .coming-copy h1 {
-      margin: 0;
-      max-width: 100%;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(24px, 3.6vw, 64px);
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      text-align: left;
-    }
-
-    .coming-copy .tagline {
-      margin: 2px 0 0;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.3;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: #f2f2f2;
-    }
-
-    .coming-copy .season {
-      margin: 8px 0 0;
-      font-size: 12px;
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: .34em;
-      text-transform: uppercase;
-      color: #d8d8d8;
-    }
-
-    /* ===== SIGNUP BUTTON ===== */
+/* GLF Reserve — product-safe full viewport hero */
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; background: #352321; color: #fff; overflow: hidden; }
+body { font-family: Candara, Calibri, Arial, sans-serif; }
+.page, .story, .story-stage { position: relative; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; }
+.story-stage { isolation: isolate; background: #352321; }
+.section-frame { display: none; }
+/* Backdrop for only the exceptional aspect ratios that leave side space. */
+.story-stage::before { content: ""; position: absolute; inset: -40px; background: center / cover no-repeat url("images/Banner%20for%20coming%20soon%20%283%29.webp"); filter: blur(28px); z-index: 0; }
+@media (max-aspect-ratio: 15/16) {
+  .story-stage::before { background-image: url("images/MobileBannercomingsoon.webp"); }
+}
+/* Extend the original sky above the image; never show a blurred strip of bottles below it.
+   The original image itself is not stretched or recolored. */
+.story-stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  left: 0;
+  width: 100%;
+  top: var(--sky-y, 0px);
+  height: var(--sky-source-height, 0px);
+  background: url("images/Banner%20for%20coming%20soon%20%283%29.webp") var(--art-x, 0px) 0 / var(--art-w, 100%) var(--art-h, 100%) no-repeat;
+  transform-origin: top center;
+  transform: scaleY(var(--sky-scale, -1));
+}
+@media (max-aspect-ratio: 15/16) {
+  .story-stage::after { background-image: url("images/MobileBannercomingsoon.webp"); }
+}
+.story-stage > picture { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.final-background-image { position: absolute; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.story-center { position: absolute; inset: 0; z-index: 2; }
+.coming-copy { position: absolute; left: var(--copy-x, 6%); top: var(--copy-y, 30px); width: var(--copy-w, 88%); display: flex; flex-direction: column; align-items: center; gap: var(--copy-gap, 9px); text-align: center; }
+.story-stage[data-layout="left"] .coming-copy { align-items: flex-start; text-align: left; }
+.coming-copy h1, .coming-copy .tagline, .coming-copy .season { flex: none; width: max-content; margin: 0; white-space: nowrap; text-transform: uppercase; }
+.coming-copy h1 { font: 500 var(--headline, 40px)/1.08 Garamond, "Cormorant Garamond", Georgia, serif; letter-spacing: .015em; color: #fffaf2; }
+.coming-copy .tagline { font: 400 calc(var(--headline, 40px) * .43)/1.2 Candara, Calibri, Arial, sans-serif; letter-spacing: .075em; color: #fffaf2; }
+.coming-copy .season { font: 400 calc(var(--headline, 40px) * .39)/1.2 Candara, Calibri, Arial, sans-serif; letter-spacing: .15em; color: #fffaf2; }
+.coming-copy { text-shadow: 0 1px 9px rgba(24,12,9,.35); }
+/* ===== SIGNUP BUTTON ===== */
 
     .reserve-trigger {
       margin-top: 14px;
@@ -305,205 +207,10 @@
       pointer-events: none !important;
     }
 
-    /* ===== RESPONSIVE LAYOUT (single set of breakpoints) ===== */
-    @media (width <= 765px), (width < 1200px) and (orientation: portrait) {
-      .section-frame { inset: 8px; }
-      .story-center { justify-items: center; }
-      .coming-copy {
-        width: calc(100% - 30px);
-        margin: 0 auto;
-        padding: 70px 0 30px;
-        align-content: start;
-        justify-items: center;
-        text-align: center;
-        gap: 10px;
-      }
-      .coming-copy h1 { font-size: clamp(30px, 8.5vw, 44px); letter-spacing: .08em; text-align: center; }
-      .coming-copy .tagline { font-size: 12px; letter-spacing: .18em; }
-      .coming-copy .season { font-size: 11px; }
-      .final-background-image { object-position: 35% center; }
-      .reserve-trigger { font-size: 10px; min-height: 44px; }
-      .reserve-signup p { font-size: 14px; text-align: center; }
-      .reserve-email { min-height: 48px; }
-      .reserve-submit { min-height: 44px; }
-    }
-
-    /* Portrait banner: center the crop, not the bottom edge. */
-    @media (width <= 765px) and (aspect-ratio < 1/1) {
-      .final-background-image { object-position: center center; }
-    }
-
-    /* Wide phone windows and compact landscape tablets: top-center text. */
-    @media (width <= 765px) and (min-aspect-ratio: 1/1),
-           (width > 765px) and (width <= 960px) {
-      .story-center { justify-items: center; }
-      .coming-copy {
-        width: calc(100% - 40px);
-        margin: 0 auto;
-        padding: 35px 0 25px;
-        align-content: start;
-        justify-items: center;
-        text-align: center;
-        gap: 10px;
-      }
-      .coming-copy h1 { font-size: clamp(34px, 4.5vw, 44px); letter-spacing: .08em; text-align: center; }
-      .coming-copy .tagline { font-size: 13px; }
-      .coming-copy .season { font-size: 11px; }
-      .final-background-image { object-position: right center; }
-    }
-
-    /* Near-square landscape: center the product group within the crop.
-       Use the existing desktop image, not a third asset. */
-    @media (width <= 765px) and (min-aspect-ratio: 1/1) and (max-aspect-ratio: 11/10) {
-      .final-background-image { object-position: 92% center; }
-    }
-
-    /* Desktop sizing; image stays cover at every breakpoint. */
-    @media (width > 765px) and (orientation: landscape), (width >= 1200px) {
-      .story-stage { height: 100vh; height: 100svh; min-height: 0; }
-      .story-center, .coming-copy { height: 100%; min-height: 0; }
-    }
-    @media (width > 960px) and (width < 1200px) and (orientation: landscape) {
-      .coming-copy { width: 32%; padding: 30px 18px 30px 3vw; gap: 14px; }
-      .coming-copy h1 { font-size: clamp(26px, 3vw, 36px); letter-spacing: .05em; }
-      .coming-copy .tagline { font-size: 12px; }
-      .coming-copy .season { font-size: 11px; }
-    }
-    @media (min-width: 1024px) and (orientation: landscape) {
-      .coming-copy .season { margin-top: 10px; }
-    }
-    @media (1200px <= width <= 1440px) {
-      .coming-copy { width: 40%; padding: 30px 20px 30px 5vw; gap: 16px; }
-      .coming-copy h1 { font-size: clamp(44px, 3.8vw, 58px); }
-      .coming-copy .tagline { font-size: 14px; }
-      .coming-copy .season { font-size: 12px; }
-    }
-   @media (width > 1440px) {
-  .coming-copy {
-    width: 42%;
-    padding: 30px 20px 30px 6vw;
-    gap: 18px;
-  }
-
-  .coming-copy h1 {
-    font-size: clamp(56px, 3.8vw, 80px);
-  }
-
-  .coming-copy .tagline {
-    font-size: clamp(18px, 1.25vw, 32px);
-  }
-
-  .coming-copy .season {
-    font-size: clamp(16px, 1vw, 26px);
-  }
-}
-    @media (width <= 320px) {
-      .coming-copy h1 { font-size: clamp(22px, 8.5vw, 30px); }
-    }
-    @media (max-height: 500px) and (orientation: landscape) and (width <= 960px) {
-      .coming-copy { padding-top: 20px; padding-bottom: 20px; gap: 6px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { transition: none !important; animation: none !important; }
-    }
-
-    @media (min-width: 635px) and (max-width: 960px) {
-  .coming-copy {
-    padding-top: 90px;
-  }
-}
-/* ===== UPDATED CANDARA TYPOGRAPHY ===== */
-
-body,
-.coming-copy h1,
-.coming-copy .tagline,
-.coming-copy .season {
-  font-family: "Candara", "Calibri", Arial, sans-serif;
-  font-weight: 400;
-}
-
-/* Default typography */
-.coming-copy h1 {
-  font-size: clamp(30px, 4.2vw, 96px);
-  line-height: 1.1;
-  letter-spacing: .06em;
-}
-
-.coming-copy .tagline {
-  font-size: clamp(16px, 1.5vw, 40px);
-  line-height: 1.3;
-  letter-spacing: .16em;
-}
-
-.coming-copy .season {
-  font-size: clamp(14px, 1.2vw, 32px);
-  line-height: 1.3;
-  letter-spacing: .28em;
-}
-
-/* Small desktop: 961px - 1199px */
-@media (960px < width < 1200px) {
-  .coming-copy h1 {
-    font-size: clamp(28px, 3.2vw, 40px);
-  }
-
-  .coming-copy .tagline {
-    font-size: 15px;
-  }
-
-  .coming-copy .season {
-    font-size: 14px;
-  }
-}
-
-/* Tablet: 635px - 960px */
-@media (min-width: 635px) and (max-width: 960px) {
-  .coming-copy {
-    padding-top: 90px;
-  }
-
-  .coming-copy h1 {
-    font-size: clamp(40px, 5.5vw, 54px);
-  }
-
-  .coming-copy .tagline {
-    font-size: 18px;
-  }
-
-  .coming-copy .season {
-    font-size: 16px;
-  }
-}
-
-/* Mobile: Below 635px */
-@media (width < 635px) {
-  .coming-copy h1 {
-    font-size: clamp(26px, 9vw, 48px);
-  }
-
-  .coming-copy .tagline {
-    font-size: 15px;
-  }
-
-  .coming-copy .season {
-    font-size: 13px;
-  }
-}
-
-    /* Coming Soon - Garamond Font */
-.coming-copy h1 {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 600;
-}
-
-/* Subtitle - Candara Font */
-.coming-copy .tagline,
-.coming-copy .season {
-  font-family: "Candara", "Calibri", Arial, sans-serif;
-  font-weight: 400;
-}
-  
-  </style>
+    
+.reserve-signup:not(.is-open), .reserve-final-status:not(.is-visible) { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+</style>
 </head>
 
 <body>
@@ -526,7 +233,7 @@ body,
 
   <!-- Mobile and portrait tablet -->
   <source
-    media="(width <= 765px) and (aspect-ratio < 1/1), (width > 765px) and (width < 1200px) and (orientation: portrait)"
+    media="(max-aspect-ratio: 15/16)"
     srcset="images/MobileBannercomingsoon.webp"
   />
 
@@ -534,7 +241,7 @@ body,
   <img
     class="final-background-image"
     id="finalBackgroundImage"
-    src="images/GLF-desktop-banner%20(5).webp"
+    src="images/Banner%20for%20coming%20soon%20%283%29.webp"
     fetchpriority="high"
     loading="eager"
     decoding="async"
@@ -788,5 +495,166 @@ body,
 
   </script>
 
+<script>
+(() => {
+  const stage = document.getElementById('storyStage');
+  const image = document.getElementById('finalBackgroundImage');
+  const copy = document.getElementById('comingCopy');
+  const lines = [...copy.querySelectorAll('h1, .tagline, .season')];
+  const portrait = matchMedia('(max-aspect-ratio: 15/16)');
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let frame = 0;
+
+  function region(mode, x, y, width, size) {
+    stage.dataset.layout = mode;
+    const gap = clamp(size * .19, 5, 15);
+    for (const [key,val] of Object.entries({
+      'copy-x': x, 'copy-y': y, 'copy-w': width, 'copy-gap': gap, 'headline': size
+    })) stage.style.setProperty('--'+key, val+'px');
+    return lines.reduce((sum,el) => sum+el.getBoundingClientRect().height,0)+2*gap;
+  }
+  function fit(mode, x, y, width, wanted, height = Infinity) {
+    let low=1, high=wanted;
+    for(let i=0;i<14;i++) {
+      const size=(low+high)/2;
+      const blockHeight=region(mode,x,y,width,size);
+      if(lines.every(el=>el.getBoundingClientRect().width <= width+.01) && blockHeight<=height) low=size;
+      else high=size;
+    }
+    return {size:low,height:region(mode,x,y,width,low)};
+  }
+
+  function paint(x,y,rw,rh,w,h) {
+    Object.assign(image.style,{left:x+'px',top:y+'px',width:rw+'px',height:rh+'px',objectFit:'contain'});
+    // Extend a narrow strip of the original sky upward when the photo is bottom-aligned.
+    const skyY = Math.max(0,y);
+    const sourceHeight = Math.min(skyY, rh*.12);
+    for (const [key,val] of Object.entries({
+      'sky-y':skyY, 'sky-source-height':sourceHeight, 'art-x':x,'art-w':rw,'art-h':rh
+    })) stage.style.setProperty('--'+key,val+'px');
+    stage.style.setProperty('--sky-scale', sourceHeight > 0 ? -skyY/sourceHeight : -1);
+    // Fade only a side edge if it cannot fill an unusual screen ratio.
+    const fades=[];
+    if(x>1) fades.push('linear-gradient(to right, transparent, #000 '+Math.min(42,rw*.05)+'px)');
+    // The rightmost bottle is close to the image edge; never fade it.
+    image.style.maskImage=fades.join(', ') || 'none';
+    image.style.maskComposite='intersect';
+  }
+
+  function layout() {
+    frame=0;
+    const w=stage.clientWidth,h=stage.clientHeight;
+    const iw=image.naturalWidth,ih=image.naturalHeight;
+    if(!w || !h || !iw || !ih) return;
+    const mobile=portrait.matches;
+    if(mobile !== /MobileBannercomingsoon/i.test(image.currentSrc)) return;
+    const p=mobile ? {l:.04,r:.95,t:.385,b:.81} : {l:.325,r:.996,t:.17,b:.94};
+    const pad=Math.min(w*.2,clamp(w*.035,12,72));
+    const edge=Math.min(w*.1,h*.1,clamp(Math.min(w,h)*.012,4,12));
+    const cover=Math.max(w/iw,h/ih);
+
+    // Tablet / small laptop correction. All other working viewport ranges
+    // continue through the existing desktop / mobile rules below.
+    if(!mobile && w>=724 && w<=1023) {
+      const tabletPad=clamp(w*.032,18,36);
+      const maxScale=Math.min(cover,(h-2*edge)/(ih*(p.b-p.t)),w/(iw*(p.r-p.l)));
+      const minScale=Math.min(maxScale,Math.max(w/iw,h*.89/ih));
+      const desired=clamp(w*.035,30,36);
+      const minimum=29;
+      const leftAt=(scale)=>{
+        const rw=iw*scale,rh=ih*scale,x=w-rw;
+        const y=clamp(Math.max((h-rh)/2,h-rh),edge-p.t*rh,h-edge-p.b*rh);
+        const room=x+p.l*rw-tabletPad-edge;
+        if(room<1)return null;
+        const result=fit('left',tabletPad,0,room,desired,h*.7);
+        return {rw,rh,x,y,room,result};
+      };
+      let left=leftAt(maxScale);
+      if(!left || left.result.size<minimum) {
+        const smallest=leftAt(minScale);
+        if(smallest && smallest.result.size>=minimum) {
+          // Find the largest safe artwork scale rather than jumping the text to the top.
+          let low=minScale,high=maxScale;
+          for(let i=0;i<16;i++){
+            const mid=(low+high)/2, candidate=leftAt(mid);
+            if(candidate && candidate.result.size>=minimum) low=mid;
+            else high=mid;
+          }
+          left=leftAt(low);
+        } else left=null;
+      }
+      if(left && left.result.size>=minimum) {
+        const {x,y,rw,rh,room,result}=left;
+        region('left',tabletPad,(h-result.height)/2,room,result.size);
+        paint(x,y,rw,rh,w,h);
+        return;
+      }
+
+      // Top copy: reserve its sky area before scaling the entire photo.
+      // Keep the rock foreground below the bottles visible; do not push the image down.
+      const top=clamp(h*.045,18,34);
+      const copyWidth=w-2*tabletPad;
+      const wanted=clamp(42-(w-724)*.035,34,42);
+      const result=fit('top',tabletPad,top,copyWidth,wanted,h*.23);
+      const textBottom=top+result.height+Math.max(12,h*.025);
+      const scale=Math.min(cover,(w-2*edge)/(iw*(p.r-p.l)),(h-textBottom)/(ih*(1-p.t)));
+      const rw=iw*scale,rh=ih*scale;
+      const x=w-rw, y=h-rh;
+      const productCenter=x+(p.l+p.r)*rw/2;
+      // Visually center the copy between the viewport and the product grouping.
+      const lineWidth=Math.max(...lines.map(el=>el.getBoundingClientRect().width));
+      const regionWidth=Math.min(copyWidth,lineWidth+4);
+      const center=clamp(w/2+(productCenter-w/2)*.65,tabletPad+regionWidth/2,w-tabletPad-regionWidth/2);
+      region('top',center-regionWidth/2,top,regionWidth,result.size);
+      paint(x,y,rw,rh,w,h);
+      return;
+    }
+
+    if(!mobile) {
+      // Largest photo that keeps product tops and bases on-screen.
+      const scale=Math.min(cover,(h-2*edge)/(ih*(p.b-p.t)),w/(iw*(p.r-p.l)));
+      const rw=iw*scale,rh=ih*scale;
+      const x=w-rw;
+      const y=clamp(Math.max((h-rh)/2,h-rh),edge-p.t*rh,h-edge-p.b*rh);
+      const room=x+p.l*rw-pad-edge;
+      const wanted=clamp(w*.035,32,82);
+      if(room>0) {
+        const result=fit('left',pad,0,room,wanted,h*.8);
+        if(result.size>=Math.max(w/h>=1.85 && h<500 ? 24 : 34,wanted*.78) && rh>=h*.87) {
+          region('left',pad,(h-result.height)/2,room,result.size);
+          paint(x,y,rw,rh,w,h);
+          return;
+        }
+      }
+    }
+
+    // The copy moves above the bottles before a collision, without shrinking the product labels.
+    const top=clamp(h*.045,12,42), textWidth=w-2*pad;
+    // Similar headline size on both sides of the image switch.
+    const wanted=mobile ? clamp(w*.10,30,clamp(68-(w/h-.72)*110,48,68)) : clamp(Math.max(46-Math.max(0,w/h-1)*18,w*.052),32,58);
+    const result=fit('top',pad,top,textWidth,wanted,h*.29);
+    const textBottom=top+result.height+edge*2;
+    const safeWidth=mobile ? w-2*edge : w-2*edge;
+    const scale=Math.max(.0001,Math.min(cover,safeWidth/(iw*(p.r-p.l)),(h-textBottom-edge)/(ih*(p.b-p.t))));
+    const rw=iw*scale,rh=ih*scale;
+    const centerX=w/2-(p.l+p.r)*rw/2;
+    const desiredX=mobile ? centerX : Math.max(centerX,w-rw);
+    const minX=edge-p.l*rw;
+    const maxX=w-(mobile ? edge : Math.min(edge,(1-p.r)*rw))-p.r*rw;
+    const coverMinX=Math.max(minX,w-rw), coverMaxX=Math.min(maxX,0);
+    const x=coverMinX<=coverMaxX ? clamp(desiredX,coverMinX,coverMaxX) : clamp(desiredX,minX,maxX);
+    // Preserve the previous positioning wherever it already reaches the bottom.
+    // Otherwise anchor the real artwork to the bottom and put any extra height into the sky.
+    const y=clamp(Math.max((h-rh)/2,h-rh),textBottom-p.t*rh,h-edge-p.b*rh);
+    paint(x,y,rw,rh,w,h);
+  }
+  function queue() { if(!frame) frame=requestAnimationFrame(layout); }
+  image.addEventListener('load',queue);
+  portrait.addEventListener('change',queue);
+  new ResizeObserver(queue).observe(stage);
+  if(document.fonts) document.fonts.ready.then(queue);
+  queue();
+})();
+</script>
 </body>
 </html>
