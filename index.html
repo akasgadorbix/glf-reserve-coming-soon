@@ -12,7 +12,7 @@
 
   <!-- Load only the banner needed for the current viewport, before fonts. -->
   <link rel="preload" as="image" type="image/webp" href="images/MobileBannercomingsoon.webp" media="(max-aspect-ratio: 15/16)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="images/coming%20soon%20banner%203.webp" media="(aspect-ratio > 15/16)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="images/coming%20soon%20banner.webp" media="(aspect-ratio > 15/16)" fetchpriority="high">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@ body { font-family: Candara, Calibri, Arial, sans-serif; }
 .story-stage { isolation: isolate; background: #352321; }
 .section-frame { display: none; }
 /* Backdrop for only the exceptional aspect ratios that leave side space. */
-.story-stage::before { content: ""; position: absolute; inset: -40px; background: center / cover no-repeat url("images/coming%20soon%20banner%203.webp"); filter: blur(28px); z-index: 0; }
+.story-stage::before { content: ""; position: absolute; inset: -40px; background: center / cover no-repeat url("images/coming%20soon%20banner.webp"); filter: blur(28px); z-index: 0; }
 @media (max-aspect-ratio: 15/16) {
   .story-stage::before { background-image: url("images/MobileBannercomingsoon.webp"); }
 }
@@ -42,7 +42,7 @@ body { font-family: Candara, Calibri, Arial, sans-serif; }
   width: 100%;
   top: var(--sky-y, 0px);
   height: var(--sky-source-height, 0px);
-  background: url("images/coming%20soon%20banner%203.webp") var(--art-x, 0px) 0 / var(--art-w, 100%) var(--art-h, 100%) no-repeat;
+  background: url("images/coming%20soon%20banner.webp") var(--art-x, 0px) 0 / var(--art-w, 100%) var(--art-h, 100%) no-repeat;
   transform-origin: top center;
   transform: scaleY(var(--sky-scale, -1));
 }
@@ -55,9 +55,9 @@ body { font-family: Candara, Calibri, Arial, sans-serif; }
 .coming-copy { position: absolute; left: var(--copy-x, 6%); top: var(--copy-y, 30px); width: var(--copy-w, 88%); display: flex; flex-direction: column; align-items: center; gap: var(--copy-gap, 9px); text-align: center; }
 .story-stage[data-layout="left"] .coming-copy { align-items: flex-start; text-align: left; }
 .coming-copy h1, .coming-copy .tagline, .coming-copy .season { flex: none; width: max-content; margin: 0; white-space: nowrap; text-transform: uppercase; }
-.coming-copy h1 { font: 500 var(--headline, 40px)/1.08 Garamond, "Cormorant Garamond", Georgia, serif; letter-spacing: .015em; color: #ffffff; }
-.coming-copy .tagline { font: 400 calc(var(--headline, 40px) * .43)/1.2 Candara, Calibri, Arial, sans-serif; letter-spacing: .075em; color: #ffffff; }
-.coming-copy .season { font: 400 calc(var(--headline, 40px) * .39)/1.2 Candara, Calibri, Arial, sans-serif; letter-spacing: .15em; color: #ffffff; }
+.coming-copy h1 { font: 500 var(--headline, 40px)/1.08 Garamond, "Cormorant Garamond", Georgia, serif; letter-spacing: .015em; color: #fffaf2; }
+.coming-copy .tagline { font: 400 calc(var(--headline, 40px) * .43)/1.2 Candara, Calibri, Arial, sans-serif; letter-spacing: .075em; color: #fffaf2; }
+.coming-copy .season { font: 400 calc(var(--headline, 40px) * .39)/1.2 Candara, Calibri, Arial, sans-serif; letter-spacing: .15em; color: #fffaf2; }
 .coming-copy { text-shadow: 0 1px 9px rgba(24,12,9,.35); }
 /* ===== SIGNUP BUTTON ===== */
 
@@ -241,7 +241,7 @@ body { font-family: Candara, Calibri, Arial, sans-serif; }
   <img
     class="final-background-image"
     id="finalBackgroundImage"
-    src="images/coming%20soon%20banner%203.webp"
+    src="images/coming%20soon%20banner%3.webp"
     fetchpriority="high"
     loading="eager"
     decoding="async"
@@ -555,10 +555,10 @@ body { font-family: Candara, Calibri, Arial, sans-serif; }
 
     // Tablet / small laptop correction. All other working viewport ranges
     // continue through the existing desktop / mobile rules below.
-    if(!mobile && w>=724 && w<=1023) {
+    if(!mobile && w>=724 && w<=1067) {
       const tabletPad=clamp(w*.032,18,36);
       const maxScale=Math.min(cover,(h-2*edge)/(ih*(p.b-p.t)),w/(iw*(p.r-p.l)));
-      const minScale=Math.min(maxScale,Math.max(w/iw,h*.89/ih));
+      const minScale=Math.min(maxScale,w>=1024 ? w/iw : Math.max(w/iw,h*.89/ih));
       const desired=clamp(w*.035,30,36);
       const minimum=29;
       const leftAt=(scale)=>{
