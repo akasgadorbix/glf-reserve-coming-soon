@@ -12,7 +12,7 @@
 
   <!-- Load only the banner needed for the current viewport, before fonts. -->
   <link rel="preload" as="image" type="image/webp" href="images/MobileBannercomingsoon.webp" media="(max-aspect-ratio: 15/16)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="images/coming%20soon%20banner.webp" media="(aspect-ratio > 15/16)" fetchpriority="high">
+  <link rel="preload" as="image" type="image/webp" href="images/coming%20soon%20banner%203.webp" media="(aspect-ratio > 15/16)" fetchpriority="high">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@ body { font-family: Candara, Calibri, Arial, sans-serif; }
 .story-stage { isolation: isolate; background: #352321; }
 .section-frame { display: none; }
 /* Backdrop for only the exceptional aspect ratios that leave side space. */
-.story-stage::before { content: ""; position: absolute; inset: -40px; background: center / cover no-repeat url("images/coming%20soon%20banner.webp"); filter: blur(28px); z-index: 0; }
+.story-stage::before { content: ""; position: absolute; inset: -40px; background: center / cover no-repeat url("images/coming%20soon%20banner%203.webp"); filter: blur(28px); z-index: 0; }
 @media (max-aspect-ratio: 15/16) {
   .story-stage::before { background-image: url("images/MobileBannercomingsoon.webp"); }
 }
@@ -42,7 +42,7 @@ body { font-family: Candara, Calibri, Arial, sans-serif; }
   width: 100%;
   top: var(--sky-y, 0px);
   height: var(--sky-source-height, 0px);
-  background: url("images/coming%20soon%20banner.webp") var(--art-x, 0px) 0 / var(--art-w, 100%) var(--art-h, 100%) no-repeat;
+  background: url("images/coming%20soon%20banner%203.webp") var(--art-x, 0px) 0 / var(--art-w, 100%) var(--art-h, 100%) no-repeat;
   transform-origin: top center;
   transform: scaleY(var(--sky-scale, -1));
 }
@@ -241,7 +241,7 @@ body { font-family: Candara, Calibri, Arial, sans-serif; }
   <img
     class="final-background-image"
     id="finalBackgroundImage"
-    src="images/coming%20soon%20banner%3.webp"
+    src="images/coming%20soon%20banner%203.webp"
     fetchpriority="high"
     loading="eager"
     decoding="async"
